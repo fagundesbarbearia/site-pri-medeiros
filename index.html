@@ -43,31 +43,44 @@ h2{font-size:clamp(30px,4.4vw,54px);font-weight:850}h3{font-size:21px;font-weigh
 </div></header>
 
 <style>
-.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:#050307}
-.ph{position:absolute;right:clamp(0px,calc(50vw - 640px),200px);top:70px;height:calc(100% - 70px);aspect-ratio:3/4;overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:brightness(.96) contrast(1.05)}
-.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050307,transparent 30%),linear-gradient(270deg,#050307,transparent 16%),linear-gradient(0deg,#050307,transparent 22%),linear-gradient(180deg,rgb(60 20 110/.18),rgb(60 20 110/.06))}
-.glow{position:absolute;inset:0;background:radial-gradient(45% 55% at 72% 55%,rgb(140 70 230/.26),transparent)}
+.hero{position:relative;height:420svh}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;background:#050307}
+.cena{position:absolute;inset:0;overflow:hidden}#c2{visibility:hidden;background:#050307}
+.dark{position:absolute;inset:0;background:#050307;opacity:0;pointer-events:none}
+#fc{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.zoom{position:absolute;inset:0;will-change:transform}
+#c2 .tx{transition:none}#t2{opacity:0;visibility:hidden}
+.cue{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font-size:14px;color:var(--mute);z-index:4}
+.ph{position:absolute;inset:64px 0 0;overflow:hidden}
+.ph picture{display:contents}.ph img{width:100%;height:100%;object-fit:cover;object-position:76% 0;display:block}
+.ph::after{content:"";position:absolute;inset:-2px;background:linear-gradient(90deg,rgb(5 3 7/.8),rgb(5 3 7/.45) 38%,transparent 58%),linear-gradient(0deg,rgb(5 3 7/.6),transparent 20%)}
+.glow{display:none}
 .tx{position:absolute;z-index:2;left:max(clamp(18px,4vw,40px),calc(50vw - 560px));top:50%;transform:translateY(-46%);width:min(540px,46vw);display:flex;flex-direction:column;align-items:flex-start;gap:20px}
-.tx h1{font-size:clamp(34px,4.5vw,62px);font-weight:900}.tx p{font-size:clamp(16px,1.35vw,19px);color:#ddd3e6}
+.tx h1,.tx h2{font-size:clamp(34px,4.5vw,62px);font-weight:900}.tx p{font-size:clamp(16px,1.35vw,19px);color:#ddd3e6}
 @media(max-width:760px){
-.ph{width:100%;height:auto;right:0;top:56px}.ph::after{background:linear-gradient(0deg,#050307 4%,rgb(5 3 7/.72) 34%,transparent 60%),linear-gradient(180deg,rgb(60 20 110/.18),rgb(60 20 110/.05))}
+.ph{inset:56px 0 auto;aspect-ratio:1290/1574}.ph img{object-position:50% 0}.ph::after{background:linear-gradient(0deg,#050307 3%,rgb(5 3 7/.75) 24%,transparent 52%)}
 .tx{left:18px;right:18px;width:auto;top:auto;bottom:max(32px,5svh);transform:none;gap:13px}
-.tx h1{font-size:clamp(29px,8.4vw,38px)}.tx p{font-size:16px;line-height:1.5}
+.tx h1,.tx h2{font-size:clamp(29px,8.4vw,38px)}.tx p{font-size:16px;line-height:1.5}.cue{display:none}
 }
+.still .hero{height:auto}.still .pin{position:static;height:auto;overflow:visible}.still .cena{position:relative;height:100svh}.still #c2{visibility:visible}.still #fc,.still .cue,.still .dark{display:none}
 .duo .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px 64px}.duo p{color:var(--mute);font-size:18px;margin-top:14px;max-width:32em}.duo h2{font-size:clamp(26px,3vw,38px)}
 </style>
 <section class="hero" id="topo" aria-label="Apresentação">
-<div class="ph"><img src="abertura-m.webp" srcset="abertura-m.webp 960w, abertura.webp 1536w" sizes="(max-width:760px) 100vw, 46vw" alt="Pri Medeiros sorrindo na academia"></div><div class="glow"></div>
-<div class="tx"><h1>Chega de treinar sem resultado. Seu corpo novo começa agora.</h1>
+<div class="pin"><div class="cena" id="c1"><div class="zoom" id="zm"><div class="ph"><picture><source media="(max-width:760px)" srcset="marrom1-m.webp"><img src="marrom1-1920.webp" srcset="marrom1-1920.webp 1920w, marrom1-3840.webp 3840w" sizes="100vw" alt="Pri Medeiros com roupa de treino, sorrindo"></picture></div><div class="glow"></div></div>
+<div class="tx" id="capa"><h1>Chega de treinar sem resultado. Seu corpo novo começa agora.</h1>
 <p>Musculação personalizada para emagrecer e ganhar massa, na academia ou em casa, com vídeos no app e a Pri corrigindo a sua execução. Você não vai estar sozinho.</p>
-<a class="btn" href="#planos">Quero transformar meu corpo</a></div>
+<a class="btn" href="#planos">Quero transformar meu corpo</a></div></div>
+<div class="cena" id="c2"><div class="zoom" id="zm2"><div class="ph"><picture><source media="(max-width:760px)" srcset="marrom2-m.webp"><img src="marrom2-1920.webp" srcset="marrom2-1920.webp 1920w, marrom2-3840.webp 3840w" sizes="100vw" alt="Pri Medeiros sorrindo, mais de perto"></picture></div><div class="glow"></div></div>
+<div class="tx" id="t1"><h2>Mais de 20 anos de formada, agora no seu celular</h2><p>Especialista em saúde feminina e pós-graduada em exercício para grupos especiais. A ficha é ela quem monta, do zero, para você.</p></div>
+<div class="tx" id="t2"><h2>Grave o exercício. A Pri corrige.</h2><p>Você envia o vídeo da sua execução, ela analisa o movimento e mostra o que ajustar.</p><a class="btn" href="#planos">Escolher meu plano</a></div></div>
+<div class="dark" id="dark"></div><canvas id="fc" aria-hidden="true"></canvas>
+<div class="cue" aria-hidden="true">Role para ver a anilha chegar</div></div>
 </section>
 
 <style>.strip{background:var(--neon);color:var(--on);text-align:center;padding:18px 20px;font:800 clamp(16px,1.7vw,20px)/1.3 var(--disp)}</style>
 <div class="strip">Treino pronto no app em até 24 horas depois do formulário, sem contar o domingo</div>
 
-<section class="sec duo"><div class="w"><div><h2>Mais de 20 anos de formada, agora no seu celular</h2><p>Especialista em saúde feminina e pós-graduada em exercício para grupos especiais. A ficha é ela quem monta, do zero, para você.</p></div><div><h2>Grave o exercício. A Pri corrige.</h2><p>Você envia o vídeo da sua execução, ela analisa o movimento e mostra o que ajustar.</p></div></div></section>
+
 
 <style>
 .vem .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:44px}
@@ -195,11 +208,11 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;font-size:15px;color
 <p>Todo exercício tem risco de lesão. Antes de começar, faça uma avaliação médica, principalmente se você está grávida ou no pós-parto, tem doença cardíaca, pressão alta, diabetes, dor persistente, cirurgia recente ou usa medicação contínua.</p>
 <p>Pare o treino e procure atendimento se sentir dor no peito, falta de ar fora do normal, tontura, desmaio ou dor forte.</p>
 <p>A consultoria não diagnostica nem trata doenças e não substitui médico, fisioterapeuta ou nutricionista. Os resultados variam de pessoa para pessoa, e nenhum resultado ou prazo é garantido.</p>
-<p>As fotos da Pri são reais. As imagens da barra e do colchonete foram criadas com inteligência artificial. Elas ilustram a página e não representam resultado de treino.</p>
+<p>As fotos da Pri são reais. O fundo de academia e a anilha da abertura foram montados em computador, e as imagens da barra e do colchonete foram criadas com inteligência artificial. Elas ilustram a página e não representam resultado de treino.</p>
 </div></details>
 <p class="nt">Atualizado em 22 de dezembro de 2026.</p>
 </div></section>
-<footer><div class="w"><div>Priscila Medeiros Mendonça<br>CNPJ 26.917.367/0001-68<br>São Carlos (SP)<br>CREF 117761-G/SP<br><a href="mailto:pritreinadora@gmail.com">pritreinadora@gmail.com</a><br><a href="https://www.instagram.com/pri_medeiros_">Instagram @pri_medeiros_</a></div><p><a href="#termos">Termos de contratação</a><br><a href="#arrependimento">Garantia de 7 dias e cancelamento</a><br><a href="#privacidade">Política de privacidade</a><br><a href="#saude">Aviso de saúde e resultados</a><br>Os resultados variam de pessoa para pessoa. As fotos da Pri são reais. As imagens da barra e do colchonete foram criadas com inteligência artificial.</p></div></footer>
+<footer><div class="w"><div>Priscila Medeiros Mendonça<br>CNPJ 26.917.367/0001-68<br>São Carlos (SP)<br>CREF 117761-G/SP<br><a href="mailto:pritreinadora@gmail.com">pritreinadora@gmail.com</a><br><a href="https://www.instagram.com/pri_medeiros_">Instagram @pri_medeiros_</a></div><p><a href="#termos">Termos de contratação</a><br><a href="#arrependimento">Garantia de 7 dias e cancelamento</a><br><a href="#privacidade">Política de privacidade</a><br><a href="#saude">Aviso de saúde e resultados</a><br>Os resultados variam de pessoa para pessoa. As fotos da Pri são reais. O fundo de academia e a anilha da abertura foram montados em computador, e as imagens da barra e do colchonete foram criadas com inteligência artificial.</p></div></footer>
 
 <script>
 {
@@ -212,7 +225,33 @@ fp.querySelector('button').addEventListener('click',()=>{const n=wz.value.replac
 fp.addEventListener('submit',async e=>{e.preventDefault();const el=fp.elements,num=el.whatsapp.value.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'').replace(/^0+/,''),msg=`Oi, ${el.nome.value.trim().split(/\s+/)[0]}! Aqui é a Pri Medeiros. Recebi seu interesse nas aulas presenciais. Podemos conversar?`;el['chamar-no-whatsapp'].value=`https://wa.me/55${num}?text=${encodeURIComponent(msg)}`;const b=fp.querySelector('button');b.disabled=true;rs.hidden=true;let ok=false;try{ok=(await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(fp)).toString()})).ok}catch{}b.disabled=false;rs.textContent=ok?'Recebido! A Pri vai chamar você no WhatsApp.':'Não deu para enviar agora. Tente de novo ou escreva para pritreinadora@gmail.com.';rs.hidden=false;if(ok)fp.reset()});
 const abre=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}};addEventListener('hashchange',abre);setTimeout(abre,300);
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const d=document.getElementById(a.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true}));
-const nav=document.getElementById('nav'),nv=()=>nav.classList.toggle('on',scrollY>60);addEventListener('scroll',nv,{passive:true});nv();
+const $=i=>document.getElementById(i),nav=$('nav'),hero=$('topo'),fc=$('fc'),capa=$('capa'),dark=$('dark'),c1=$('c1'),c2=$('c2'),t1=$('t1'),t2=$('t2'),cue=document.querySelector('.cue');
+const cl=v=>Math.min(1,Math.max(0,v)),r=(v,a,b)=>cl((v-a)/(b-a)),sv=t=>t*t*(3-2*t);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('still');const nv=()=>nav.classList.toggle('on',scrollY>60);addEventListener('scroll',nv,{passive:true});nv()}
+else{
+/* anilha 3D: quadros transparentes em folhas verticais, desenhados conforme a rolagem.
+   0-.58 ela vem e a câmera passa pelo furo · .58-.76 texto 1 · .80-1 texto 2 */
+const mob=innerWidth<=760,NF=mob?45:60,PF=mob?5:6,FS=mob?720:960,fol=[],cx=fc.getContext('2d');
+let s=-1,vw=0,vh=0,dp=1;
+const mede=()=>{vw=fc.clientWidth;vh=fc.clientHeight;dp=Math.min(devicePixelRatio||1,mob?1.5:1.25);fc.width=vw*dp;fc.height=vh*dp;s=-1};
+addEventListener('resize',()=>{if(fc.clientWidth!==vw||Math.abs(fc.clientHeight-vh)>1)mede()});
+const po=Array.from({length:mob?46:90},(_,i)=>{const h=k=>{const x=Math.sin((i+1)*k)*43758.5453;return x-Math.floor(x)};return{a:h(12.9)*6.283,d:.15+h(78.2)*.9,v:.4+h(37.7)*1.6,t:.6+h(9.1)*2.2,o:.25+h(51.3)*.6,c:h(3.7)>.6}});
+const anilha=q=>{cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,fc.width,fc.height);if(q<=0||q>=1)return;
+ let i=Math.round(q*(NF-1));while(i>0&&!fol[i/PF|0])i=(i/PF|0)*PF-1;const f=fol[i/PF|0];if(!f)return;
+ const L=Math.max(vw,vh)*1.02,k=1-sv(r(q,0,.36)),z=q<.78?4.4*Math.exp(-1.9596*Math.pow(q/.78,1.05)):.62,R=L*.8/z,ox=mob?0:k*vw*.2,oy=k*vh*(mob?.62:.52)*(1-.35*r(q,0,.2));
+ cx.setTransform(dp,0,0,dp,(vw/2+ox)*dp,(vh/2+oy)*dp);
+ /* pó de magnésio */
+ const e=r(q,.0,.7),al=r(q,.0,.08)*(1-r(q,.5,.75));if(al>0)for(const p of po){const g=R*(.72+p.d*.75*(.35+e*p.v)),x=Math.cos(p.a)*g,y=Math.sin(p.a)*g*(.6+.4*e);cx.globalAlpha=al*p.o;cx.fillStyle=p.c?'#c9a4ff':'#f3ecfa';cx.beginPath();cx.arc(x,y,p.t*(.5+e*1.6),0,6.3);cx.fill()}
+ cx.globalAlpha=1;cx.drawImage(f,0,(i%PF)*FS,FS,FS,-L/2,-L/2,L,L)};
+const draw=p=>{const q=r(p,.01,.58),o=r(p,.03,.14),den=q>.63;
+ anilha(q);capa.style.opacity=1-o;capa.style.visibility=o>=1?'hidden':'visible';cue.style.opacity=1-r(p,0,.05);
+ $('zm').style.transform=`scale(${1+.10*q})`;c1.style.visibility=den?'hidden':'visible';if(den)capa.style.visibility='hidden';c2.style.visibility=den&&fol.length?'visible':den?'visible':'hidden';
+ dark.style.opacity=den?1-r(q,.68,.92):r(q,.42,.62);{const m=1-sv(r(p,.47,.6));$('zm2').style.transform=`translate(${mob?1*m:-23*m}vw,${(mob?33:27)*m}vh) scale(${1.22-.22*sv(r(p,.38,.72))})`};
+ const a=r(p,.56,.62)*(1-r(p,.76,.80)),b=r(p,.81,.86);t1.style.opacity=a;t1.style.visibility=a>0&&den?'visible':'hidden';t2.style.opacity=b;t2.style.visibility=b>0?'visible':'hidden'};
+(async()=>{for(let i=0;i<NF/PF;i++){try{const x=await fetch(`anilha-${mob?'m':'d'}${i}.webp`);if(!x.ok)break;fol[i]=await createImageBitmap(await x.blob());s=-1}catch(e){break}}})();
+mede();
+const loop=()=>{const p=cl(scrollY/Math.max(1,hero.offsetHeight-innerHeight)),d=p-s;if(s<0||Math.abs(d)>1e-4){s=s<0?p:s+d*.16;draw(s)}nav.classList.toggle('on',scrollY>60);requestAnimationFrame(loop)};loop();
+}
 }
 </script>
 </body>
