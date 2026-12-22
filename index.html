@@ -121,7 +121,7 @@ h2{font-size:clamp(30px,4.4vw,54px);font-weight:850}h3{font-size:21px;font-weigh
 <article><h3>Semestral</h3><b>R$&nbsp;1.800</b><p>R$&nbsp;300 por mês. Economia de R$&nbsp;600.</p><a class="btn" data-p="semestral" href="#planos">Contratar o semestral</a></article>
 <article><h3>Trimestral</h3><b>R$&nbsp;1.000</b><p>R$&nbsp;333 por mês. Economia de R$&nbsp;200.</p><a class="btn" data-p="trimestral" href="#planos">Contratar o trimestral</a></article>
 <article><h3>Mensal</h3><b>R$&nbsp;400</b><p>Por 1 mês, para conhecer a consultoria.</p><a class="btn" data-p="mensal" href="#planos">Contratar o mensal</a></article>
-</div><p class="nt">Economia comparada a pagar o plano mensal pelo mesmo período. Garantia de 7 dias em todos os planos. Ao contratar, você concorda com os <a href="#termos">termos de contratação</a> e com a <a href="#privacidade">política de privacidade</a>.</p><p class="nt">Mora em São Carlos (SP) e quer treinar pessoalmente? <a href="#presencial">Veja as aulas presenciais</a>.</p><p class="av" id="aviso" role="status" hidden>As contratações abrem em breve. Acompanhe pelo Instagram @pri_medeiros_.</p>
+</div><p class="nt">Economia comparada a pagar o plano mensal pelo mesmo período. Pix ou cartão de crédito, sem renovação automática. Garantia de 7 dias em todos os planos. Ao contratar, você concorda com os <a href="#termos">termos de contratação</a> e com a <a href="#privacidade">política de privacidade</a>.</p><p class="nt">Mora em São Carlos (SP) e quer treinar pessoalmente? <a href="#presencial">Veja as aulas presenciais</a>.</p><p class="av" id="aviso" role="status" hidden>As contratações abrem em breve. Acompanhe pelo Instagram @pri_medeiros_.</p>
 </div></section>
 
 <style>.pas{background:var(--bg2);border-block:1px solid var(--line)}.pas ol{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px}.pas li{border-top:2px solid var(--neon);padding-top:18px}.pas li p{color:var(--mute);margin-top:8px}.pas .ja{margin-top:36px}</style>
@@ -166,7 +166,7 @@ h2{font-size:clamp(30px,4.4vw,54px);font-weight:850}h3{font-size:21px;font-weigh
 <details><summary>Tenho uma limitação ou lesão. Posso fazer?</summary><p>Informe tudo no formulário, para a Pri considerar seu histórico ao montar o treino. Se você tem uma condição de saúde, peça antes a liberação do seu médico.</p></details>
 <details><summary>Como é a avaliação física do plano anual?</summary><p>É online, com as orientações da Pri. Aulas e atendimentos presenciais não fazem parte dos planos e têm <a href="#presencial">valor à parte</a>. O bônus vale para a primeira avaliação.</p></details>
 <details><summary>Inclui dieta?</summary><p>Não. A consultoria é de treinamento. Para um plano alimentar, procure um nutricionista.</p></details>
-<details><summary>Como posso pagar?</summary><p>Online, na hora da contratação. As opções aparecem na tela de pagamento, antes de você confirmar.</p></details>
+<details><summary>Como posso pagar?</summary><p>Por Pix ou cartão de crédito, na hora da contratação. Você paga uma vez só pelo período escolhido, sem renovação automática. As opções de parcelamento aparecem na tela de pagamento, antes de você confirmar.</p></details>
 </div></div></section>
 
 <style>.fim{text-align:center;background:radial-gradient(60% 90% at 50% 100%,#3a1862,transparent)}.fim h2{max-width:16em;margin:0 auto 28px}
@@ -212,7 +212,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;font-size:15px;color
 <script>
 {
 /* Cole aqui o link de pagamento de cada plano no Wiki4Fit */
-let tm;const PAGAMENTO={anual:'',semestral:'',trimestral:'',mensal:''};
+let tm;const PAGAMENTO={anual:'https://wiki4fit.com/order/bace5369-ac74-4d78-b37b-adcd063258d7',semestral:'https://wiki4fit.com/order/1ae80ed7-ded5-4182-9f7e-2da09bd89a5b',trimestral:'https://wiki4fit.com/order/c5dc20c6-fbf1-441b-9889-e79f0754a11a',mensal:'https://wiki4fit.com/order/d59872f7-76f1-4d92-9ca0-99a6d188707a'};
 document.querySelectorAll('[data-p]').forEach(a=>{const u=PAGAMENTO[a.dataset.p];if(u)a.href=u;else a.addEventListener('click',e=>{e.preventDefault();const v=document.getElementById('aviso');v.hidden=false;clearTimeout(tm);tm=setTimeout(()=>v.hidden=true,12000)})});
 const fp=document.getElementById('fpre'),rs=fp.querySelector('.rs'),wz=fp.elements.whatsapp;
 wz.addEventListener('input',()=>wz.setCustomValidity(''));
